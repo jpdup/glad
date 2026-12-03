@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.6]  2026-12-03
+
+    - Speed up layering on large projects: index edges by source and use Sets for node lookups, removing quadratic scans (a 816-file Swift project went from ~300s to ~15s, with identical output)
+    - Reduce peak memory by building flattened node lists in a single Set instead of repeated array concatenation
+    - Swift: reuse one Tree-sitter parser and parse each file once instead of twice
+
 ## [1.4.5]  2026-06-26
 
     - Ignore Swift `#Preview` macro blocks when collecting type definitions and usages to avoid false dependencies in SwiftUI projects
